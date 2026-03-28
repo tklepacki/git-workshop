@@ -11,4 +11,16 @@ test.describe('Login flow', () => {
 
     await expect(page).toHaveURL(/dashboard/);
   });
+
+  test('should display error message with invalid credentials', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
+
+    await loginPage.open();
+    await loginPage.login('invalid@example.com', 'wrongpassword');
+s
+
+    const errorMessage = await loginPage.getErrorMessage();
+    expect(errorMessage).toBeTruthy();
+  });
 });
